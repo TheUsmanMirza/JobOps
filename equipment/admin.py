@@ -1,0 +1,11 @@
+from django.contrib import admin
+from .models import Equipment
+
+
+@admin.register(Equipment)
+class EquipmentAdmin(admin.ModelAdmin):
+    list_display = ('name', 'type', 'serial_number', 'is_active', 'created_at')
+    list_filter = ('type', 'is_active', 'created_at')
+    search_fields = ('name', 'serial_number', 'description')
+    list_editable = ('is_active',)
+    readonly_fields = ('created_at', 'updated_at')
